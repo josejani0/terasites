@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terra Data - The Silent Thaw</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0f1f; /* Changed background for hero section */
+            color: #334155;
+        }
+        
+        .title {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        /* --- Snowfall Animation --- */
+        .snowfall {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 99;
+        }
+        .snow {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) translateX(0); opacity: 1; }
+            100% { transform: translateY(110vh) translateX(10vw); opacity: 1; }
+        }
+
+        /* --- Animated Iceberg/Mountain Background (for later sections) --- */
+        .parallax-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: -1;
+            opacity: 0.5;
+            transition: transform 0.5s ease-out;
+        }
+
+        /* --- Content Reveal Animation --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Image Placeholder --- */
+        .image-placeholder {
+            background-color: #e2e8f0;
+            border: 2px dashed #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #64748b;
+            font-weight: 500;
+            min-height: 400px;
+            border-radius: 0.25rem;
+        }
+        
+        /* --- New Hero Animation Styles --- */
+        .hero-scroll-container {
+            height: 300vh; /* Provides scrollable area */
+        }
+        .hero-sticky-content {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+        }
+        .hero-image-stack {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .hero-image {
+            position: absolute;
+            border-radius: 1.5rem;
+            width: 250px;       /* fixed size, not fullscreen */
+            height: auto;       /* keeps natural aspect ratio */
+            transition: transform 0.2s ease-out;
+        }
+        .hero-text-content {
+            position: relative;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        /* --- Idle Animal Pop-up --- */
+        #idle-animal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100px; /* Made smaller */
+            z-index: 100;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+            pointer-events: none;
+            opacity: 0;
+            transform-origin: top center; /* Animate from the top */
+            transform: translate(-50%, 20px) scale(0);
+        }
+        #idle-animal.visible {
+            opacity: 1;
+            transform: translate(-50%, 20px) scale(1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Snowfall Background -->
+    <div class="snowfall" id="snowfall-container"></div>
+
+    <!-- Idle Animal Pop-up -->
+    <div id="idle-animal">
+        <!-- Cute Penguin SVG - Background circles removed -->
+        <svg viewBox="0 0 100 125" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M68.5 45C68.5 54.1 60.1 61.5 50 61.5C39.9 61.5 31.5 54.1 31.5 45C31.5 35.9 39.9 28.5 50 28.5C60.1 28.5 68.5 35.9 68.5 45Z" fill="white"/>
+            <circle cx="42" cy="45" r="4" fill="#2c3e50"/>
+            <circle cx="58" cy="45" r="4" fill="#2c3e50"/>
+            <path d="M50 55C54.4 55 58 51.4 58 47H42C42 51.4 45.6 55 50 55Z" fill="#f39c12"/>
+            <path d="M25 70C25 56.2 36.2 45 50 45C63.8 45 75 56.2 75 70V80H25V70Z" fill="white"/>
+            <path d="M15 75L30 65C35 80 40 85 50 85C60 85 65 80 70 65L85 75L75 95H25L15 75Z" fill="#34495e"/>
+        </svg>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative isolate">
+        
+        <!-- New Animated Hero Section -->
+        <section class="hero-scroll-container" id="hero-animation-container" style="height: 400vh; position: relative;">
+            <div class="hero-sticky-content" style="position: sticky; top: 0; height: 100vh; overflow: hidden;">
+                <div class="hero-image-stack">
+                    <img src="" class="mages/glace.hero-image" data-speed="2" style="top:10%; left:15%;">
+                    <img src="glcer.jpg" class="hero-image" data-speed="4" style="top:8%; right:10%;">
+                    <img src="glacerr.jpg" class="hero-image" data-speed="6" style="bottom:15%; left:20%;">
+                    <img src="glacerrr.jpg" class="hero-image" data-speed="8" style="bottom:20%; right:15%;">
+                    <img src="g.jpg" class="hero-image" data-speed="0" style="bottom:31%; right:39%;">
+                </div>
+
+                <div class="hero-text-content text-center" style="position: relative; z-index: 10;">
+                    <h1 class="text-5xl md:text-7xl font-bold text-white">The Silent Thaw</h1>
+                    <p class="mt-4 text-lg md:text-xl max-w-2xl mx-auto text-slate-300">
+                        A gentle journey into the profound story of our planet's melting ice.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <script>
+        const heroImages = document.querySelectorAll('.hero-image');
+        const heroContainer = document.getElementById('hero-animation-container');
+
+        window.addEventListener('mousemove', (e) => {
+            const { innerWidth, innerHeight } = window;
+            const x = (e.clientX / innerWidth - 0.5) * 40;
+            const y = (e.clientY / innerHeight - 0.5) * 40;
+
+            heroImages.forEach(img => {
+                const speed = parseFloat(img.dataset.speed);
+                const tx = x * speed;
+                const ty = y * speed;
+                img.dataset.translate = `translate(${tx}px, ${ty}px)`; // save only translation
+            });
+        });
+        </script>
+
+        <!-- The rest of your page content -->
+        <div class="bg-[#f0f4f8] relative">
+            <!-- Parallax SVG Background for this section -->
+            <div class="absolute inset-0 overflow-hidden -z-10">
+                <svg id="parallax-mountains" class="parallax-bg" viewBox="0 0 1440 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 450V350L150 300L300 380L450 320L600 400L750 350L900 420L1050 360L1200 410L1350 370L1440 400V450H0Z" fill="#e2e8f0"/>
+                    <path d="M0 450V400L200 350L400 410L600 340L800 430L1000 370L1200 420L1440 380V450H0Z" fill="#d1dce8"/>
+                </svg>
+            </div>
+            
+            <div class="bg-white/70 backdrop-blur-sm rounded-t-[4rem] pb-24">
+                <div class="container mx-auto px-6 pt-24 space-y-24 md:space-y-32">
+
+                    <!-- Section 1: Global Ripple Effect -->
+                    <section class="max-w-4xl mx-auto text-center reveal">
+                        <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">A Global Ripple Effect</h2>
+                        <p class="text-lg text-slate-600 leading-relaxed">
+                            The melting of glaciers is not a distant spectacle; it's a force reshaping our coastlines and climates. As trillions of tons of ice turn to water, the ocean gently rises, and weather patterns shift in subtle, yet powerful ways. This isn't a story of catastrophe, but one of transformation, inviting us to listen and adapt.
+                        </p>
+                    </section>
+
+                    <!-- Section 2: Environment -->
+                    <section class="grid md:grid-cols-2 gap-12 items-center reveal">
+                        <div>
+                            <h3 class="text-2xl md:text-3xl font-bold text-slate-800 mb-4">An Unbalanced World</h3>
+                            <p class="text-slate-600 leading-relaxed mb-4">
+                                Glaciers are the world's freshwater reservoirs. Their steady meltwater sustains countless ecosystems and communities. As they recede faster than they can replenish, this delicate balance is disturbed, affecting river flows and the intricate web of life that depends on them.
+                            </p>
+                            <p class="text-slate-600 leading-relaxed">
+                                Furthermore, as the bright, reflective surface of the ice vanishes, the darker ocean and land below absorb more of the sun's heat. This creates a feedback loop, a gentle warming that encourages more melting—a quiet, planetary sigh.
+                            </p>
+
+
+
+
+                            </div>
+                        </div>
+                        <div class="image-placeholder">
+                          <video autoplay muted loop playsinline width="100%">
+  <source src="video.mp4" type="video/mp4">
+</video>
+
+                        </div>
+                    </section>
+
+                    <!-- Section 3: Wildlife -->
+                    <section class="reveal">
+                        <div class="max-w-4xl mx-auto text-center mb-12">
+                            <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Wildlife on Thin Ice</h2>
+                            <p class="text-lg text-slate-600 leading-relaxed">
+                            The polar regions, serene and vast, are home to creatures uniquely adapted to the cold. The shifting ice is changing their world, asking for resilience and adaptation from those who know only a world of white.
+                            </p>
+                        </div>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            <div class="bg-white p-6 rounded-lg shadow-sm">
+                                <h4 class="font-bold text-xl mb-2">Polar Bears & Seals</h4>
+                                <p class="text-slate-600">The sea ice is a vital platform for polar bears to hunt seals, their primary food source. With less ice, their hunts become longer and more challenging, testing the endurance of this iconic Arctic sovereign.</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm">
+                                <h4 class="font-bold text-xl mb-2">Penguins & Krill</h4>
+                                <p class="text-slate-600">In Antarctica, sea ice is a critical nursery for krill, the tiny crustaceans that form the base of the food web. For penguins, seals, and whales, the abundance of krill is the abundance of life itself.</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm">
+                                <h4 class="font-bold text-xl mb-2">Fish & Marine Life</h4>
+                                <p class="text-slate-600">The influx of cold, fresh meltwater changes the ocean's chemistry and currents. This affects marine life, from plankton to the fish that feed on them, sending ripples throughout the entire ocean ecosystem.</p>
+                            </div>
+                        </div>
+                        <div class="image-placeholder mt-12">
+                            <video autoplay muted loop playsinline width="100%">
+  <source src="videoo.mp4" type="video/mp4">
+</video>
+                        </div>
+                    </section>
+
+                    <!-- Section 4: Solutions -->
+                    <section class="reveal">
+                        <div class="max-w-4xl mx-auto text-center mb-12">
+                            <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Our Path to Preservation</h2>
+                            <p class="text-lg text-slate-600 leading-relaxed">
+                            Protecting our planet's ice is a shared meditation, a series of conscious choices made with peace and intention. It's not about grand gestures, but small, consistent acts of care that accumulate into a powerful force for balance.
+                            </p>
+                        </div>
+                        <div class="space-y-12">
+                            <div>
+                                <h4 class="text-2xl font-semibold mb-4 text-center text-slate-700">Individual Actions of Care</h4>
+                                <ul class="grid md:grid-cols-2 gap-6 text-slate-600">
+                                    <li class="bg-white p-4 rounded-lg flex items-start space-x-3"><span class="text-sky-500 font-bold">→</span><span><strong>Reduce Consumption:</strong> Embrace minimalism. Every item we choose not to buy is a quiet vote for a healthier planet, reducing the energy needed for production and transport.</span></li>
+                                    <li class="bg-white p-4 rounded-lg flex items-start space-x-3"><span class="text-sky-500 font-bold">→</span><span><strong>Conscious Travel:</strong> Opt for greener transportation. Walking, cycling, or using public transit are gentle alternatives. When flying is necessary, consider offsetting your carbon footprint.</span></li>
+                                    <li class="bg-white p-4 rounded-lg flex items-start space-x-3"><span class="text-sky-500 font-bold">→</span><span><strong>Plant-Rich Diet:</strong> Gently shifting towards more plant-based meals can significantly lower our carbon footprint, as meat and dairy production are resource-intensive.</span></li>
+                                    <li class="bg-white p-4 rounded-lg flex items-start space-x-3"><span class="text-sky-500 font-bold">→</span><span><strong>Conserve Energy:</strong> Be mindful of energy use at home. Switch to LED lighting, unplug devices, and embrace natural light. It's a simple, daily practice of gratitude for our resources.</span></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-semibold mb-4 text-center text-slate-700">Community & Global Responsibility</h4>
+                                <ul class="space-y-4 text-slate-600 max-w-3xl mx-auto">
+                                    <li class="bg-white p-4 rounded-lg"><strong>Support Renewable Energy:</strong> Advocate for and invest in wind, solar, and geothermal power. This is the most crucial shift we can make as a global community.</li>
+                                    <li class="bg-white p-4 rounded-lg"><strong>Protect Our Forests:</strong> Forests are the lungs of our planet. Support reforestation projects and policies that prevent deforestation. They naturally absorb CO2, helping to restore balance.</li>
+                                    <li class="bg-white p-4 rounded-lg"><strong>Sustainable Innovation:</strong> Encourage businesses and researchers to develop sustainable technologies, from carbon capture to circular economies where waste is eliminated.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-10 bg-[#d1dce8]">
+        <p class="text-slate-500">Terra Data | A gentle reflection on our changing world.</p>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- Snowfall Effect ---
+        const snowContainer = document.getElementById('snowfall-container');
+        const snowCount = 100;
+        for (let i = 0; i < snowCount; i++) {
+            const snow = document.createElement('div');
+            snow.className = 'snow';
+            const size = Math.random() * 4 + 1;
+            snow.style.width = `${size}px`;
+            snow.style.height = `${size}px`;
+            snow.style.left = `${Math.random() * 100}vw`;
+            const duration = Math.random() * 10 + 10;
+            snow.style.animationDuration = `${duration}s`;
+            const delay = Math.random() * 10;
+            snow.style.animationDelay = `-${delay}s`;
+            snow.style.opacity = Math.random();
+            snowContainer.appendChild(snow);
+        }
+        
+        // --- New Hero Scroll Animation Logic ---
+        const heroContainer = document.getElementById('hero-animation-container');
+        const heroImages = document.querySelectorAll('.hero-image');
+        const heroText = document.querySelector('.hero-text-content');
+        const numImages = heroImages.length;
+
+        function handleHeroScroll() {
+            const rect = heroContainer.getBoundingClientRect();
+            const scrollPercent = -rect.top / (heroContainer.scrollHeight - window.innerHeight);
+            const progress = Math.max(0, Math.min(1, scrollPercent));
+
+            // Fade in text after a bit of scrolling
+            heroText.style.opacity = Math.max(0, Math.min(1, progress * 4));
+
+            heroImages.forEach((img, i) => {
+                const stageStart = i / numImages;
+                const stageEnd = (i + 1) / numImages;
+                
+                if (progress >= stageStart && progress < stageEnd) {
+                    const stageProgress = (progress - stageStart) / (stageEnd - stageStart);
+                    const scale = 1 + stageProgress * 0.1; // Slightly zoom in
+                    const opacity = 1;
+                    const rotate = (stageProgress - 0.5) * 4; // Gentle rotation
+                    
+                    img.style.opacity = opacity;
+                    img.style.transform = `scale(${scale}) rotate(${rotate}deg)`;
+                    img.style.zIndex = i;
+
+                } else if (progress >= stageEnd) {
+                    // Image is below the current one
+                    img.style.opacity = 0;
+                    img.style.transform = 'scale(1.1) rotate(2deg)';
+                    img.style.zIndex = i;
+
+                } else {
+                    // Image is waiting on top
+                    img.style.opacity = 1;
+                    img.style.transform = 'scale(1) rotate(0deg)';
+                    img.style.zIndex = numImages - i; // Stack them correctly
+                }
+            });
+            // The very last image should always stay visible after its turn
+            if(progress >= (numImages - 1) / numImages) {
+                heroImages[numImages - 1].style.opacity = 1;
+                heroImages[numImages - 1].style.transform = `scale(1.1) rotate(2deg)`;
+            }
+        }
+        
+        // --- Parallax Effect on Mountains ---
+        const mountains = document.getElementById('parallax-mountains');
+        
+        // --- Intersection Observer for content reveal ---
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => observer.observe(el));
+
+
+        // --- Idle Animal Pop-up Logic ---
+        const idleAnimal = document.getElementById('idle-animal');
+        let idleTimer;
+        let mousePos = { x: 0, y: 0 };
+        
+        document.addEventListener('mousemove', e => {
+            mousePos = { x: e.clientX, y: e.clientY };
+        });
+
+        function showAnimal() {
+            idleAnimal.style.top = `${mousePos.y}px`;
+            idleAnimal.style.left = `${mousePos.x}px`;
+            idleAnimal.classList.add('visible');
+        }
+
+        function hideAnimal() {
+            idleAnimal.classList.remove('visible');
+        }
+
+        function resetIdleTimer() {
+            hideAnimal();
+            clearTimeout(idleTimer);
+            idleTimer = setTimeout(showAnimal, 2000);
+        }
+        
+        // Main scroll handler
+        window.addEventListener('scroll', () => {
+            handleHeroScroll();
+            // Only apply parallax to mountains when they are in view
+            if (mountains) {
+                const scrollY = window.scrollY;
+                const heroHeight = heroContainer.offsetHeight;
+                // Start parallax after hero section
+                if (scrollY > heroHeight) {
+                    mountains.style.transform = `translateY(${(scrollY - heroHeight) * 0.1}px)`;
+                }
+            }
+        });
+
+
+        ['mousedown', 'keypress', 'scroll', 'touchstart'].forEach(event => {
+            document.addEventListener(event, resetIdleTimer);
+        });
+
+        // Initial states
+        resetIdleTimer();
+        handleHeroScroll(); // Run on load
+    });
+    </script>
+</body>
+</html>

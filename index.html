@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terra Data - A Polar Awakening</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0f1f; /* Deep blue background */
+            color: #e0e0e0;
+        }
+        .hero-bg {
+            position: relative;
+            background: 
+         radial-gradient(ellipse at 50% 50%, rgba(26,35,59,0.6) 0%, rgba(10,15,31,0.8) 70%),
+         url('im.jpg') no-repeat center center;
+          background-size: cover;       /* Fill the viewport */
+         overflow: hidden;
+        }
+        /* Style for the animated elements */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .data-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .chart-bar {
+            transition: height 1.5s ease-in-out;
+            height: 0%;
+        }
+        .chart-label {
+            font-size: 0.75rem;
+            color: #a0aec0;
+        }
+        .accent-glow {
+            text-shadow: 0 0 15px rgba(52, 211, 153, 0.6);
+        }
+        .hero-title-glow {
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0f1f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #34d399;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+
+        /* UPDATED BUTTONS STYLE */
+        .hero-buttons a {
+            font-size: 1.25rem; /* Bigger text */
+            padding: 1rem 2rem; /* Bigger padding */
+            letter-spacing: 0.5px;
+            border-radius: 12px; /* More classy rounded corners */
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+        }
+        .hero-buttons a:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 p-4 bg-transparent transition-all duration-300" id="header">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold text-white">TERRA DATA</h1>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#arctic" class="hover:text-green-400 transition-colors">The Arctic</a>
+                <a href="#antarctic" class="hover:text-green-400 transition-colors">The Antarctic</a>
+                <a href="#action" class="hover:text-green-400 transition-colors">Take Action</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg h-screen flex items-center justify-center text-center relative">
+        <div id="particles-js" class="absolute inset-0"></div>
+        <div class="z-10 px-4">
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black text-white leading-tight hero-title-glow reveal">
+                A Polar Awakening
+            </h1>
+            <p class="mt-4 text-lg md:text-xl max-w-3xl mx-auto text-gray-300 reveal" style="transition-delay: 200ms;">
+                Witness the planet's most critical story, told through the silent language of data.
+            </p>
+            <a href="#narrative" class="mt-10 inline-block bg-green-500 text-white font-bold py-3 px-8 rounded-full hover:bg-green-600 transition-all duration-300 transform hover:scale-105 reveal" style="transition-delay: 400ms;">
+                Explore the Data
+            </a>
+
+            <!-- UPDATED BUTTONS BELOW EXPLORE BUTTON -->
+            <div class="mt-10 flex justify-center space-x-12 hero-buttons reveal" style="transition-delay: 600ms;">
+                <a href="glaciers.html" class="bg-green-500 text-white font-bold">
+                    Glaciers Over the Time
+                </a>
+                <a href="learn.html" class="bg-blue-500 text-white font-bold">
+                    Learn & Act
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <main class="container mx-auto px-6 py-20 md:py-32">
+        
+        <!-- Narrative Section -->
+        <section id="narrative" class="max-w-4xl mx-auto text-center mb-24 md:mb-40">
+            <div class="reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-green-400 mb-4 accent-glow">The Vanishing Giants</h2>
+                <p class="text-lg text-gray-400 leading-relaxed">
+                    At the Earth's extremes, vast shields of ice have stood for millennia. They are not just frozen landscapes; they are the planet's cooling system, a record of our climate's past, and a critical component of our future. But these giants are receding. The data tells a story of accelerating change, a silent alarm that grows louder with each passing year.
+                </p>
+            </div>
+        </section>
+
+        <!-- Arctic Data Section -->
+        <section id="arctic" class="mb-24 md:mb-40">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <h3 class="text-4xl md:text-5xl font-bold mb-4">The Arctic Melt</h3>
+                    <p class="text-gray-400 mb-6">
+                        The Arctic is warming more than twice as fast as the global average. This rapid change is dramatically shrinking the Greenland Ice Sheet and the extent of sea ice, impacting global sea levels and weather patterns.
+                    </p>
+                    <div class="flex space-x-8">
+                        <div>
+                            <p class="text-4xl font-bold text-green-400 accent-glow"><span class="counter" data-target="280">0</span> B</p>
+                            <p class="text-gray-500">Tonnes of Ice Lost Annually</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-bold text-green-400 accent-glow"><span class="counter" data-target="13.1">0</span>%</p>
+                            <p class="text-gray-500">Decline in Sea Ice Per Decade</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal data-card rounded-2xl p-6 md:p-8 h-80 flex flex-col justify-end">
+                    <h4 class="text-lg font-semibold mb-4 text-white">Greenland Ice Mass Loss (B Tonnes)</h4>
+                    <div class="flex items-end justify-between h-full space-x-2 md:space-x-4 chart-container" data-chart="arctic">
+                        <!-- Chart bars will be injected here by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Antarctic Data Section -->
+        <section id="antarctic" class="mb-24 md:mb-40">
+             <div class="grid md:grid-cols-2 gap-12 items-center">
+                 <div class="reveal data-card rounded-2xl p-6 md:p-8 h-80 flex flex-col justify-end md:order-last">
+                    <h4 class="text-lg font-semibold mb-4 text-white">Antarctic Ice Mass Loss (B Tonnes)</h4>
+                    <div class="flex items-end justify-between h-full space-x-2 md:space-x-4 chart-container" data-chart="antarctic">
+                       <!-- Chart bars will be injected here by JS -->
+                    </div>
+                </div>
+                <div class="reveal">
+                    <h3 class="text-4xl md:text-5xl font-bold mb-4">Antarctica's Instability</h3>
+                    <p class="text-gray-400 mb-6">
+                        While vast, Antarctica is not immune. Warming ocean waters are eating away at its massive ice shelves from below, leading to increased glacier flow and destabilization, particularly in West Antarctica.
+                    </p>
+                    <div class="flex space-x-8">
+                        <div>
+                            <p class="text-4xl font-bold text-green-400 accent-glow"><span class="counter" data-target="150">0</span> B</p>
+                            <p class="text-gray-500">Tonnes of Ice Lost Annually</p>
+                        </div>
+                        <div>
+                           <p class="text-4xl font-bold text-green-400 accent-glow">+<span class="counter" data-target="3">0</span> mm</p>
+                            <p class="text-gray-500">Sea Level Rise Since 1992</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Call to Action Section -->
+        <section id="action" class="max-w-4xl mx-auto text-center py-20">
+             <div class="reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-green-400 mb-4 accent-glow">The Data is Clear. The Time is Now.</h2>
+                <p class="text-lg text-gray-400 leading-relaxed mb-8">
+                    The melting of our polar caps is not a distant problem—it's a global one. Understanding the data is the first step. The next step is action. Support organizations working on climate solutions, advocate for policy change, and make conscious choices to reduce your own carbon footprint.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-8 border-t border-gray-800">
+        <p class="text-gray-500">&copy; 2025 Terra Data. A celebration of our planet's story.</p>
+    </footer>
+
+    <!-- Particle.js for hero background animation -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        // Particle.js configuration
+        particlesJS('particles-js', {
+            "particles": {
+                "number": { "value": 50, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#ffffff" },
+                "shape": { "type": "circle", "stroke": { "width": 0, "color": "#000000" }, "polygon": { "nb_sides": 5 } },
+                "opacity": { "value": 0.5, "random": true, "anim": { "enable": true, "speed": 1, "opacity_min": 0.1, "sync": false } },
+                "size": { "value": 3, "random": true, "anim": { "enable": false, "speed": 40, "size_min": 0.1, "sync": false } },
+                "line_linked": { "enable": false },
+                "move": { "enable": true, "speed": 1, "direction": "bottom", "random": false, "straight": false, "out_mode": "out", "bounce": false, "attract": { "enable": false, "rotateX": 600, "rotateY": 1200 } }
+            },
+            "interactivity": { "detect_on": "canvas", "events": { "onhover": { "enable": false }, "onclick": { "enable": false }, "resize": true } },
+            "retina_detect": true
+        });
+
+        // Header background change on scroll
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.style.backgroundColor = 'rgba(10, 15, 31, 0.8)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.backgroundColor = 'transparent';
+                header.style.backdropFilter = 'none';
+            }
+        });
+
+        // Intersection Observer for animations
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Animate counters and charts once they become visible
+                    if(entry.target.querySelector('.counter')) {
+                        startCounterAnimation(entry.target);
+                    }
+                    if(entry.target.querySelector('.chart-container')) {
+                        startChartAnimation(entry.target);
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        revealElements.forEach(el => {
+            observer.observe(el);
+        });
+
+        // Counter animation function
+        function startCounterAnimation(parent) {
+            const counters = parent.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                let count = 0;
+                const updateCount = () => {
+                    const increment = target / 100;
+                    count += increment;
+
+                    if (count < target) {
+                        if (target % 1 !== 0) { // Check for float
+                           counter.innerText = count.toFixed(1);
+                        } else {
+                           counter.innerText = Math.ceil(count);
+                        }
+                        requestAnimationFrame(updateCount);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        }
+        
+        // Chart Data
+        const chartData = {
+            arctic: [
+                { year: '2005', loss: 30 },
+                { year: '2010', loss: 45 },
+                { year: '2015', loss: 65 },
+                { year: '2020', loss: 80 },
+                { year: '2025', loss: 95 },
+            ],
+            antarctic: [
+                { year: '2005', loss: 25 },
+                { year: '2010', loss: 40 },
+                { year: '2015', loss: 55 },
+                { year: '2020', loss: 75 },
+                { year: '2025', loss: 85 },
+            ]
+        }
+        
+        // Chart animation function
+        function startChartAnimation(parent) {
+            const chartContainer = parent.querySelector('.chart-container');
+            const chartType = chartContainer.dataset.chart;
+            const data = chartData[chartType];
+            
+            chartContainer.innerHTML = ''; // Clear previous content
+            
+            data.forEach(item => {
+                const barWrapper = document.createElement('div');
+                barWrapper.className = 'flex-1 flex flex-col items-center h-full justify-end';
+                
+                const bar = document.createElement('div');
+                bar.className = 'chart-bar w-full bg-green-500 rounded-t-md';
+                
+                const label = document.createElement('p');
+                label.className = 'chart-label mt-2';
+                label.innerText = item.year;
+
+                barWrapper.appendChild(bar);
+                barWrapper.appendChild(label);
+                chartContainer.appendChild(barWrapper);
+
+                // Delay to animate
+                setTimeout(() => {
+                    bar.style.height = `${item.loss}%`;
+                }, 100);
+            });
+        }
+    });
+    </script>
+</body>
+</html>

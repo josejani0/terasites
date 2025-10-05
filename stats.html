@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Climate Dashboard</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        /* New Animated Background & Glassmorphism Styling */
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #f0f0f0; /* Light text for dark background */
+            margin: 0;
+            padding: 2rem;
+            /* Animated Gradient Background */
+            background: linear-gradient(-45deg, #0b132b, #1c2541, #3a506b, #5bc0be);
+            background-size: 400% 400%;
+            animation: gradientBG 25s ease infinite;
+            overflow-x: hidden; /* Hide horizontal scrollbar from snow */
+        }
+
+        /* Keyframes for the gradient animation */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Canvas for snowfall */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* Place canvas behind all content */
+        }
+
+        .main-container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #adb5bd; /* Lighter gray for subtitle */
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .graph-section {
+            /* Glassmorphism Effect */
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px); /* For Safari */
+            
+            border-radius: 12px;
+            margin-bottom: 2.5rem;
+            padding: 1.5rem 2rem 2rem 2rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 500;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+        
+        .graph-description {
+            font-size: 1rem;
+            color: #ced4da; /* Lighter gray for description */
+            margin-bottom: 1.5rem;
+        }
+        
+        .plotly-graph-div {
+            width: 100%;
+            min-height: 450px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            color: #adb5bd;
+        }
+    </style>
+</head>
+<body>
+    
+    <canvas id="snow-canvas"></canvas>
+
+    <div class="main-container">
+        <header>
+            <h1>Global Climate Indicators</h1>
+            <p>An interactive dashboard showcasing key metrics of global climate change, based on publicly available scientific data.</p>
+        </header>
+
+        <section class="graph-section">
+            <h2>Atmospheric CO₂ and Temperature Anomaly (1979-2023)</h2>
+            <p class="graph-description">This chart plots the direct relationship between the annual mean concentration of atmospheric CO₂ (in parts per million) and the global temperature anomaly.</p>
+            <div id="co2TempChart" class="plotly-graph-div"></div>
+        </section>
+
+        <section class="graph-section">
+            <h2>Annual Increase in Atmospheric CO₂</h2>
+            <p class="graph-description">This bar chart shows the year-over-year increase in CO₂ concentration, highlighting the acceleration of emissions over time.</p>
+            <div id="co2RateChart" class="plotly-graph-div"></div>
+        </section>
+
+        <section class="graph-section">
+            <h2>Long-Term Global Temperature Rise (1880-2023)</h2>
+            <p class="graph-description">The light red line shows annual data, while the bold dark red line represents a 10-year moving average, making the long-term warming trend clear.</p>
+            <div id="longTermTempChart" class="plotly-graph-div"></div>
+        </section>
+
+        <section class="graph-section">
+            <h2>Cumulative Glacier Mass Loss</h2>
+            <p class="graph-description">This visualization shows the accelerating loss of ice from the world's reference glaciers. The expanding red area signifies continuous, year-over-year melting.</p>
+            <div id="glacierChart" class="plotly-graph-div"></div>
+        </section>
+        
+        <section class="graph-section">
+            <h2>Global Average Sea Level Change (1880-2023)</h2>
+            <p class="graph-description">This chart combines historical tide gauge data (CSIRO) with modern satellite data (TERA). The shaded area shows the uncertainty range for the historical data.</p>
+            <div id="seaLevelChart" class="plotly-graph-div"></div>
+        </section>
+
+        <footer>
+            <p>Data sources: GISTEMP, GCAG, CSIRO, NOAA, and WGMS. Visualizations generated from the provided CSV files.</p>
+        </footer>
+    </div>
+
+    <script>
+        // =================================================================
+        // SCRIPT FOR GRAPHS (UNCHANGED)
+        // =================================================================
+        
+        // --- Data Definitions and Plotting Functions from previous response ---
+        // This entire block of code is identical to the last one to ensure graphs are not broken.
+        
+        // DATA PROCESSING & SETUP
+        const co2Data = { years: [1979, 1980, 1981, 1982, 1983, 1984, 1985, 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023], means: [336.85, 338.91, 340.11, 340.86, 342.53, 344.07, 345.54, 346.97, 348.68, 351.16, 352.78, 354.05, 355.39, 356.09, 356.83, 358.33, 360.17, 361.93, 363.05, 365.7, 367.8, 368.96, 370.57, 372.59, 375.15, 376.95, 378.98, 381.15, 382.9, 385.02, 386.5, 388.76, 390.63, 392.65, 395.4, 397.34, 399.65, 403.06, 405.22, 407.61, 410.07, 412.44, 414.7, 417.07, 419.31] };
+        const glacierData = { years: [1957, 1958, 1959, 1960, 1961, 1962, 1963, 1964, 1965, 1966, 1967, 1968, 1969, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979, 1980, 1981, 1982, 1983, 1984, 1985, 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023], balance: [-0.094, -0.963, -1.431, -2.008, -2.445, -2.648, -3, -2.682, -2.524, -2.75, -2.869, -2.939, -3.428, -3.715, -3.946, -4.225, -4.402, -4.589, -4.815, -4.998, -5.255, -5.443, -5.86, -5.983, -6.174, -6.662, -6.535, -6.794, -7.102, -7.583, -7.487, -7.561, -7.789, -8.274, -8.777, -8.893, -9.026, -9.557, -10.016, -10.489, -11.13, -11.852, -12.551, -12.91, -13.181, -13.609, -14.134, -14.866, -15.683, -16.398, -16.938, -17.313, -17.765, -18.614, -19.351, -20.076, -20.788, -21.489, -22.293, -23.276, -23.928, -24.865, -25.859, -26.742, -27.419, -28.509, -29.738] };
+        const longTermTempData = { years: [1880, 1881, 1882, 1883, 1884, 1885, 1886, 1887, 1888, 1889, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1912, 1913, 1914, 1915, 1916, 1917, 1918, 1919, 1920, 1921, 1922, 1923, 1924, 1925, 1926, 1927, 1928, 1929, 1930, 1931, 1932, 1933, 1934, 1935, 1936, 1937, 1938, 1939, 1940, 1941, 1942, 1943, 1944, 1945, 1946, 1947, 1948, 1949, 1950, 1951, 1952, 1953, 1954, 1955, 1956, 1957, 1958, 1959, 1960, 1961, 1962, 1963, 1964, 1965, 1966, 1967, 1968, 1969, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979, 1980, 1981, 1982, 1983, 1984, 1985, 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023], means: [-0.1725, -0.0883, -0.1067, -0.1742, -0.2808, -0.3317, -0.3158, -0.3667, -0.1758, -0.1092, -0.3558, -0.2292, -0.28, -0.3192, -0.3108, -0.2392, -0.12, -0.1175, -0.2825, -0.1825, -0.0867, -0.16, -0.2858, -0.3767, -0.4775, -0.2683, -0.2292, -0.3933, -0.43, -0.4867, -0.4408, -0.45, -0.3675, -0.3492, -0.1567, -0.1433, -0.3617, -0.4617, -0.2992, -0.2783, -0.275, -0.1908, -0.2842, -0.2658, -0.2708, -0.2225, -0.1067, -0.2175, -0.2, -0.3583, -0.1575, -0.0883, -0.155, -0.2817, -0.1217, -0.1967, -0.1442, -0.0275, 0.0008, -0.0167, 0.125, 0.1867, 0.0675, 0.0892, 0.2033, 0.0925, -0.0733, -0.0275, -0.1067, -0.1092, -0.1742, -0.0683, 0.01, 0.0792, -0.1333, -0.1408, -0.1892, 0.0483, 0.0617, 0.0308, -0.025, 0.0575, 0.0308, 0.0542, -0.1992, -0.1067, -0.0575, -0.0242, -0.0842, 0.0517, 0.0258, -0.0808, 0.0083, 0.16, -0.0708, -0.0133, -0.0992, 0.1775, 0.0683, 0.1658, 0.2558, 0.3225, 0.1367, 0.3117, 0.155, 0.1158, 0.18, 0.3192, 0.3858, 0.2717, 0.445, 0.4033, 0.22, 0.23, 0.3133, 0.4442, 0.3283, 0.4633, 0.605, 0.38, 0.3917, 0.5325, 0.6267, 0.6167, 0.5325, 0.675, 0.6375, 0.6608, 0.5433, 0.655, 0.7233, 0.6058, 0.6433, 0.6733, 0.7458, 0.8975, 1.0133, 0.92, 0.8475, 0.9758, 1.0092, 0.8483, 0.8933, 1.1692] };
+        const csiroYears = [1880, 1881, 1882, 1883, 1884, 1885, 1886, 1887, 1888, 1889, 1890, 1891, 1892];
+        const csiroLevels = [0, 0.22, -0.44, -0.23, 0.59, 0.53, 0.43, 0.21, 0.29, 0.36, 0.44, 0.37, 0.5];
+        const csiroLower = [-0.95, -0.73, -1.34, -1.12, -0.28, -0.33, -0.38, -0.6, -0.51, -0.45, -0.37, -0.44, -0.31];
+        const csiroUpper = [0.95, 1.17, 0.46, 0.66, 1.46, 1.39, 1.25, 1.03, 1.11, 1.18, 1.25, 1.18, 1.31];
+        const noaaYears = [1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023];
+        const noaaLevels = [6.3088, 6.4854, 6.7064, 6.8453, 6.9986, 6.9624, 6.933, 7.0935, 7.3022, 7.3747, 7.5014, 7.5731, 7.7162, 7.8039, 7.8036, 7.9607, 8.104, 8.1643, 8.0968, 8.4927, 8.5861, 8.7173, 9.0611, 9.1936, 9.2428, 9.3400, 9.5943, 9.6998, 9.8866, 9.9747, 10.2039];
+        const combinedSeaLevel = { years: [...csiroYears, ...noaaYears], levels: [...csiroLevels, ...noaaLevels].map(v => v * 25.4), lower_bound: csiroLower.map(v => v * 25.4), upper_bound: csiroUpper.map(v => v * 25.4) };
+        
+        // Updated layout to work with new dark, transparent theme
+        const professionalLayout = {
+            plot_bgcolor: "transparent",
+            paper_bgcolor: "transparent",
+            font: { family: 'system-ui, sans-serif', size: 14, color: '#f0f0f0' },
+            xaxis: { gridcolor: 'rgba(255, 255, 255, 0.2)', linecolor: 'rgba(255, 255, 255, 0.4)' },
+            yaxis: { gridcolor: 'rgba(255, 255, 255, 0.2)', linecolor: 'rgba(255, 255, 255, 0.4)' },
+            legend: { x: 0.01, y: 0.98, bgcolor: 'rgba(0,0,0,0.3)' },
+            margin: { l: 60, r: 40, b: 50, t: 20 },
+        };
+        const professionalConfig = { responsive: true, displaylogo: false, modeBarButtonsToRemove: ['select2d', 'lasso2d'] };
+
+        function drawCo2TempChart() {
+            const trace1 = { x: co2Data.years, y: co2Data.means, mode: 'lines', name: 'CO₂ (ppm)', line: { color: '#5bc0be', width: 2.5 } };
+            const trace2 = { x: longTermTempData.years.slice(-45), y: longTermTempData.means.slice(-45), mode: 'lines', name: 'Temp Anomaly (°C)', line: { color: '#ff6b6b', width: 2.5 }, yaxis: 'y2' };
+            const layout = { ...professionalLayout, yaxis: { title: 'CO₂ Concentration (ppm)', titlefont: { color: '#5bc0be' }, tickfont: { color: '#5bc0be' } }, yaxis2: { title: 'Temperature Anomaly (°C)', overlaying: 'y', side: 'right', titlefont: { color: '#ff6b6b' }, tickfont: { color: '#ff6b6b' } }, annotations: [{ x: 2015, y: 399.65, text: 'CO₂ passes 400 ppm', showarrow: true, arrowhead: 2, ax: -80, ay: -40, font: {color: '#f0f0f0'} }] };
+            Plotly.newPlot('co2TempChart', [trace1, trace2], layout, professionalConfig);
+        }
+
+        function drawCo2RateChart() {
+            const annualIncrease = [];
+            for (let i = 1; i < co2Data.means.length; i++) { annualIncrease.push(co2Data.means[i] - co2Data.means[i-1]); }
+            const trace = { x: co2Data.years.slice(1), y: annualIncrease, type: 'bar', name: 'Annual Increase', marker: { color: '#90be6d' } };
+            const layout = { ...professionalLayout, yaxis: { title: 'Annual CO₂ Increase (ppm)' } };
+            Plotly.newPlot('co2RateChart', [trace], layout, professionalConfig);
+        }
+
+        function drawLongTermTempChart() {
+            const movingAvg = [];
+            for (let i = 0; i <= longTermTempData.means.length - 10; i++) { const sum = longTermTempData.means.slice(i, i + 10).reduce((a, b) => a + b, 0); movingAvg.push(sum / 10); }
+            const trace1 = { x: longTermTempData.years, y: longTermTempData.means, mode: 'lines', name: 'Annual Mean', line: { color: 'rgba(255, 107, 107, 0.5)' } };
+            const trace2 = { x: longTermTempData.years.slice(9), y: movingAvg, mode: 'lines', name: '10-Year Moving Avg.', line: { color: 'rgba(255, 107, 107, 1)', width: 2.5 } };
+            const layout = { ...professionalLayout, yaxis: { title: 'Temperature Anomaly (°C)' } };
+            Plotly.newPlot('longTermTempChart', [trace1, trace2], layout, professionalConfig);
+        }
+
+        function drawGlacierChart() {
+            const trace = { x: glacierData.years, y: glacierData.balance, mode: 'lines', name: 'Mass Balance', line: { color: '#f94144', width: 2.5 }, fill: 'tozeroy', fillcolor: 'rgba(249, 65, 68, 0.2)' };
+            const layout = { ...professionalLayout, yaxis: { title: 'Cumulative Mass Balance (m.w.e.)' }, shapes: [{ type: 'line', x0: glacierData.years[0], y0: 0, x1: glacierData.years[glacierData.years.length - 1], y1: 0, line: { color: 'rgba(240, 240, 240, 0.5)', width: 1, dash: 'dash' } }] };
+            Plotly.newPlot('glacierChart', [trace], layout, professionalConfig);
+        }
+
+        function drawSeaLevelChart() {
+            const trace_upper = { x: combinedSeaLevel.years.slice(0, csiroUpper.length), y: combinedSeaLevel.upper_bound, mode: 'lines', line: { width: 0 }, name: 'Upper Bound', showlegend: false };
+            const trace_lower = { x: combinedSeaLevel.years.slice(0, csiroLower.length), y: combinedSeaLevel.lower_bound, mode: 'lines', line: { width: 0 }, fill: 'tonexty', fillcolor: 'rgba(67, 133, 245, 0.3)', name: 'Uncertainty Band' };
+            const trace_main = { x: combinedSeaLevel.years, y: combinedSeaLevel.levels, mode: 'lines', line: { color: '#4385f5', width: 2.5 }, name: 'Adjusted Sea Level' };
+            const layout = { ...professionalLayout, yaxis: { title: 'Sea Level Change (mm)' }, annotations: [{ x: 1993, y: combinedSeaLevel.levels[csiroYears.length], text: 'Satellite data begins (TERA)', showarrow: true, arrowhead: 2, ax: 0, ay: -60, bordercolor: '#c7c7c7', borderwidth: 1, bgcolor: 'rgba(0,0,0,0.8)', font:{color: '#f0f0f0'}}] };
+            Plotly.newPlot('seaLevelChart', [trace_lower, trace_upper, trace_main], layout, professionalConfig);
+        }
+
+        window.onload = () => {
+            drawCo2TempChart();
+            drawCo2RateChart();
+            drawLongTermTempChart();
+            drawGlacierChart();
+            drawSeaLevelChart();
+        };
+
+    </script>
+
+    <script>
+        // =================================================================
+        // SCRIPT FOR NEW SNOWFALL ANIMATION
+        // =================================================================
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let snowflakes = [];
+        const numFlakes = 200;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function createSnowflakes() {
+            snowflakes = [];
+            for (let i = 0; i < numFlakes; i++) {
+                snowflakes.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 3 + 1, // radius between 1 and 4
+                    speed: Math.random() * 1 + 0.5, // speed between 0.5 and 1.5
+                    opacity: Math.random() * 0.5 + 0.3 // opacity
+                });
+            }
+        }
+
+        function drawSnowflakes() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            snowflakes.forEach(flake => {
+                ctx.beginPath();
+                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+                ctx.fill();
+            });
+
+            updateSnowflakes();
+        }
+
+        function updateSnowflakes() {
+            snowflakes.forEach(flake => {
+                flake.y += flake.speed;
+
+                // If flake goes off screen, reset it to the top
+                if (flake.y > canvas.height) {
+                    flake.y = -5;
+                    flake.x = Math.random() * canvas.width;
+                }
+            });
+        }
+        
+        function animateSnow() {
+            drawSnowflakes();
+            requestAnimationFrame(animateSnow);
+        }
+
+        // Initialize and start animation
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            createSnowflakes();
+        });
+        
+        resizeCanvas();
+        createSnowflakes();
+        animateSnow();
+    </script>
+</body>
+</html>
